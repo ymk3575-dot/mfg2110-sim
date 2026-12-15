@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הדמיית GW INSTEK MFG-2110 | מדריך פנימי - קודקוד</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Heebo', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #e2e8f0 0%, #cbd5e1 55%, #94a3b8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Chassis styling inspired by GW INSTEK MFG-2110 */
+    .instrument-chassis {
+      background: linear-gradient(160deg, #f8fafc 0%, #e6e9ee 55%, #d6dbe3 100%);
+      box-shadow:
+        0 24px 50px -12px rgba(15, 23, 42, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.14);
+      border: 2px solid #94a3b8;
+    }
+
+    .bezel-dark {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .lcd-screen {
+      background: linear-gradient(180deg, #0b192c 0%, #07111e 100%);
+      box-shadow:
+        inset 0 0 0 2px #1e3a5f,
+        inset 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .hw-btn {
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hw-btn:active {
+      transform: translateY(1.5px) scale(0.985);
+    }
+
+    .hw-btn-gray {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border: 1px solid #94a3b8;
+      box-shadow: 0 2px 0 #64748b, 0 3px 5px rgba(15, 23, 42, 0.15);
+      color: #0f172a;
+    }
+
+    .hw-btn-gray:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .hw-btn-dark {
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+      border: 1px solid #0f172a;
+      box-shadow: 0 2px 0 #020617, 0 3px 6px rgba(15, 23, 42, 0.25);
+      color: #f8fafc;
+    }
+
+    .hw-btn-preset {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      border: 1px solid #15803d;
+      box-shadow: 0 2px 0 #14532d, 0 3px 6px rgba(22, 163, 74, 0.25);
+      color: #ffffff;
+    }
+
+    .hw-btn-ch1 {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      border: 1px solid #ca8a04;
+      box-shadow: 0 2px 0 #a16207;
+      color: #0f172a;
+    }
+
+    .hw-btn-pulse {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      border: 1px solid #be185d;
+      box-shadow: 0 2px 0 #9d174d;
+      color: #ffffff;
+    }
+
+    .rotary-knob {
+      background: radial-gradient(circle at 32% 28%, #f8fafc 0%, #cbd5e1 48%, #94a3b8 85%, #64748b 100%);
+      box-shadow:
+        0 8px 16px rgba(15, 23, 42, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 5px rgba(15, 23, 42, 0.3);
+      border: 2px solid #64748b;
+    }
+
+    .bnc-jack {
+      background: radial-gradient(circle at 35% 30%, #e2e8f0 0%, #94a3b8 55%, #475569 100%);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7), 0 3px 6px rgba(15, 23, 42, 0.3);
+    }
+
+    .bnc-inner {
+      background: radial-gradient(circle at 30% 30%, #64748b 0%, #1e293b 75%, #0f172a 100%);
+    }
+
+    .led-indicator {
+      transition: all 0.2s ease;
+    }
+
+    .led-on-yellow {
+      background-color: #facc15;
+      box-shadow: 0 0 10px 2px rgba(250, 204, 21, 0.9);
+    }
+
+    .led-on-pink {
+      background-color: #e879f9;
+      box-shadow: 0 0 10px 2px rgba(232, 121, 249, 0.9);
+    }
+
+    .led-on-green {
+      background-color: #4ade80;
+      box-shadow: 0 0 10px 2px rgba(74, 222, 128, 0.9);
+    }
+
+    .led-off {
+      background-color: #475569;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .softkey-pill-active {
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-7">
+  <div class="max-w-7xl mx-auto space-y-5">
+    <!-- Top Header Bar -->
+    <header class="bg-slate-900 text-white rounded-2xl p-4 sm:px-6 shadow-xl border border-slate-700/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-950 tracking-wide">
+            MFG-2110
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            100 MHz · 2CH + PULSE
+          </span>
+          <span class="text-xs text-slate-400 font-medium">מדריך פנימי - קודקוד | מגמת הנדסאי אלקטרוניקה</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          הדמיית מעבדה אינטראקטיבית — מחולל אותות GW INSTEK MFG-2110
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300">
+          תרגול חי של הפאנל הקדמי, תצוגת ערוצים מפוצלת (Pulse + CH1), תיאום עכבות <span class="mono-num font-bold text-amber-300">50Ω / High-Z</span> וכרטיסי עבודה למעבדה.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+        <button
+          id="btn-power-toggle"
+          type="button"
+          class="hw-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md cursor-pointer"
+        >
+          <span id="power-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-200 animate-pulse"></span>
+          <span id="power-status-text">המכשיר דולק (POWER)</span>
+        </button>
+        <button
+          id="btn-open-publish"
+          type="button"
+          class="hw-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 cursor-pointer"
+        >
+          <span>🌐</span>
+          <span>איך להעלות לאתר בחינם?</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <!-- Front Panel Simulation (8 cols on xl) -->
+      <section class="xl:col-span-8 instrument-chassis rounded-3xl p-3.5 sm:p-5 md:p-6 space-y-4">
+        <!-- Top Brand Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/50">
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-900 text-white px-3 py-1 rounded-lg font-extrabold text-sm sm:text-base tracking-wider flex items-center gap-1.5">
+              <span>GW</span>
+              <span class="text-orange-400">INSTEK</span>
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-extrabold text-slate-900">
+                MFG-2110 <span class="text-xs font-semibold text-slate-600">Multi-Channel Function Generator</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <span class="px-2.5 py-1 rounded-md bg-white/80 border border-slate-300">
+              ערוץ פעיל לעריכה: <strong id="active-channel-badge" class="text-amber-700">CH1</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-white/80 border border-slate-300">
+              פרמטר נבחר: <strong id="active-param-badge" class="text-blue-700">FREQ</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Upper Front Panel: Split LCD Screen + Function Keys + Keypad + Knob -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Left Side: Dark Bezel + Split-Screen LCD + F1-F6 Soft Keys (7 cols) -->
+          <div class="lg:col-span-7 bezel-dark rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between gap-3">
+            <!-- LCD Screen -->
+            <div id="lcd-container" class="lcd-screen rounded-xl p-2.5 sm:p-3 text-slate-100 relative overflow-hidden">
+              <!-- Power Off Overlay -->
+              <div id="lcd-off-overlay" class="hidden absolute inset-0 z-20 bg-slate-950/95 flex flex-col items-center justify-center text-center p-6 space-y-2">
+                <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-500 text-xl">⏻</div>
+                <div class="text-base font-bold text-slate-300">המכשיר כבוי</div>
+                <div class="text-xs text-slate-400">לחץ על כפתור <span class="text-amber-300 font-bold">POWER</span> בפאנל או בסרגל העליון להדלקה</div>
+              </div>
+
+              <!-- Split Screen Grid: Left Parameters (2 channels) + Right Live SVG Waveforms -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <!-- Channels Column (7 cols) -->
+                <div class="sm:col-span-7 space-y-2">
+                  <!-- Top Channel: PULSE -->
+                  <div
+                    id="ch-pulse-card"
+                    onclick="selectChannel('PULSE')"
+                    class="cursor-pointer rounded-lg p-2 transition-all border"
+                  >
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-pink-600 text-white">PULSE</span>
+                        <span id="pulse-out-pill" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700">OUT OFF</span>
+                      </div>
+                      <span class="text-[11px] text-pink-300 font-semibold">ערוץ פולסים</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] sm:text-xs leading-snug">
+                      <div id="param-row-PULSE-FREQ" onclick="event.stopPropagation(); selectChannelAndParam('PULSE','FREQ')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">FREQ:</span>
+                        <span id="lcd-pulse-freq" class="mono-num font-bold text-fuchsia-300">1.000 kHz</span>
+                      </div>
+                      <div id="param-row-PULSE-AMPL" onclick="event.stopPropagation(); selectChannelAndParam('PULSE','AMPL')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">AMPL:</span>
+                        <span id="lcd-pulse-ampl" class="mono-num font-bold text-white">2.000 Vpp</span>
+                      </div>
+                      <div id="param-row-PULSE-WIDTH" onclick="event.stopPropagation(); selectChannelAndParam('PULSE','WIDTH')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">WIDTH:</span>
+                        <span id="lcd-pulse-width" class="mono-num font-bold text-sky-300">500.00 µs</span>
+                      </div>
+                      <div id="param-row-PULSE-LEAD" onclick="event.stopPropagation(); selectChannelAndParam('PULSE','LEAD')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">Lead Edge:</span>
+                        <span id="lcd-pulse-lead" class="mono-num font-bold text-emerald-300">20.0 ns</span>
+                      </div>
+                      <div id="param-row-PULSE-TRAIL" onclick="event.stopPropagation(); selectChannelAndParam('PULSE','TRAIL')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">Trail Edge:</span>
+                        <span id="lcd-pulse-trail" class="mono-num font-bold text-teal-300">20.0 ns</span>
+                      </div>
+                      <div id="param-row-PULSE-OFFSET" onclick="event.stopPropagation(); selectChannelAndParam('PULSE','OFFSET')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">OFFSET:</span>
+                        <span id="lcd-pulse-offset" class="mono-num font-bold text-slate-200">0.000 Vdc</span>
+                      </div>
+                      <div id="param-row-PULSE-LOAD" onclick="event.stopPropagation(); toggleLoad('PULSE')" class="col-span-2 flex justify-between px-1 py-0.5 rounded hover:bg-white/10 border-t border-slate-800/70 mt-0.5 pt-0.5">
+                        <span class="text-slate-400">LOAD / PHASE:</span>
+                        <span id="lcd-pulse-load-phase" class="mono-num font-bold text-amber-300">High-Z · 0.0°</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Channel: CH1 Main -->
+                  <div
+                    id="ch-ch1-card"
+                    onclick="selectChannel('CH1')"
+                    class="cursor-pointer rounded-lg p-2 transition-all border"
+                  >
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-amber-400 text-slate-950">CH1</span>
+                        <span id="lcd-ch1-wave" class="text-xs font-bold text-amber-300">Sine</span>
+                        <span id="ch1-out-pill" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700">OUT OFF</span>
+                      </div>
+                      <span class="text-[11px] text-amber-200/80 font-semibold">ערוץ ראשי</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] sm:text-xs leading-snug">
+                      <div id="param-row-CH1-FREQ" onclick="event.stopPropagation(); selectChannelAndParam('CH1','FREQ')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">FREQ:</span>
+                        <span id="lcd-ch1-freq" class="mono-num font-bold text-amber-300">1.000 kHz</span>
+                      </div>
+                      <div id="param-row-CH1-AMPL" onclick="event.stopPropagation(); selectChannelAndParam('CH1','AMPL')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">AMPL:</span>
+                        <span id="lcd-ch1-ampl" class="mono-num font-bold text-white">3.000 Vpp</span>
+                      </div>
+                      <div id="param-row-CH1-OFFSET" onclick="event.stopPropagation(); selectChannelAndParam('CH1','OFFSET')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">OFFSET:</span>
+                        <span id="lcd-ch1-offset" class="mono-num font-bold text-slate-200">0.000 Vdc</span>
+                      </div>
+                      <div id="param-row-CH1-PHASE" onclick="event.stopPropagation(); selectChannelAndParam('CH1','PHASE')" class="flex justify-between px-1 py-0.5 rounded hover:bg-white/10">
+                        <span class="text-slate-400">PHASE:</span>
+                        <span id="lcd-ch1-phase" class="mono-num font-bold text-sky-300">0.0°</span>
+                      </div>
+                      <div id="param-row-CH1-LOAD" onclick="event.stopPropagation(); toggleLoad('CH1')" class="col-span-2 flex justify-between px-1 py-0.5 rounded hover:bg-white/10 border-t border-slate-800/80 mt-0.5 pt-1">
+                        <span class="text-slate-400">LOAD IMPEDANCE:</span>
+                        <span id="lcd-ch1-load" class="mono-num font-bold text-emerald-300">High-Z</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Live SVG Oscilloscope Preview (5 cols) -->
+                <div class="sm:col-span-5 flex flex-col justify-between gap-2">
+                  <!-- Pulse Live Graph -->
+                  <div class="bg-slate-950/90 border border-fuchsia-500/35 rounded-lg p-1.5 flex-1 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-[10px] text-fuchsia-300 px-1">
+                      <span>גרף PULSE</span>
+                      <span id="pulse-period-label" class="mono-num">T=1.00ms</span>
+                    </div>
+                    <svg id="svg-pulse-graph" viewBox="0 0 220 90" class="w-full h-20 sm:h-24">
+                      <line x1="8" y1="45" x2="212" y2="45" stroke="#334155" stroke-dasharray="3 3" stroke-width="1" />
+                      <line x1="8" y1="18" x2="212" y2="18" stroke="#1e293b" stroke-width="1" />
+                      <line x1="8" y1="72" x2="212" y2="72" stroke="#1e293b" stroke-width="1" />
+                      <line x1="18" y1="18" x2="18" y2="72" stroke="#94a3b8" stroke-width="1" />
+                      <polygon points="18,16 15,22 21,22" fill="#94a3b8" />
+                      <polygon points="18,74 15,68 21,68" fill="#94a3b8" />
+                      <text x="23" y="25" fill="#cbd5e1" font-size="8" font-family="JetBrains Mono">Ampl</text>
+                      <line x1="65" y1="82" x2="165" y2="82" stroke="#94a3b8" stroke-width="1" />
+                      <text x="115" y="79" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="JetBrains Mono">1/FREQ</text>
+                      <text x="208" y="42" text-anchor="end" fill="#e879f9" font-size="7.5" font-family="JetBrains Mono">DC offset</text>
+                      <path id="pulse-wave-path" d="" fill="none" stroke="#e879f9" stroke-width="2.4" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+
+                  <!-- CH1 Live Graph -->
+                  <div class="bg-slate-950/90 border border-amber-400/35 rounded-lg p-1.5 flex-1 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-[10px] text-amber-300 px-1">
+                      <span>גרף CH1</span>
+                      <span id="ch1-period-label" class="mono-num">T=1.00ms</span>
+                    </div>
+                    <svg id="svg-ch1-graph" viewBox="0 0 220 90" class="w-full h-20 sm:h-24">
+                      <line x1="8" y1="45" x2="212" y2="45" stroke="#334155" stroke-dasharray="3 3" stroke-width="1" />
+                      <line x1="8" y1="18" x2="212" y2="18" stroke="#1e293b" stroke-width="1" />
+                      <line x1="8" y1="72" x2="212" y2="72" stroke="#1e293b" stroke-width="1" />
+                      <line x1="18" y1="18" x2="18" y2="72" stroke="#94a3b8" stroke-width="1" />
+                      <polygon points="18,16 15,22 21,22" fill="#94a3b8" />
+                      <polygon points="18,74 15,68 21,68" fill="#94a3b8" />
+                      <text x="23" y="25" fill="#cbd5e1" font-size="8" font-family="JetBrains Mono">Ampl</text>
+                      <line x1="65" y1="82" x2="165" y2="82" stroke="#94a3b8" stroke-width="1" />
+                      <text x="115" y="79" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="JetBrains Mono">1/FREQ</text>
+                      <line id="ch1-offset-line" x1="8" y1="45" x2="212" y2="45" stroke="#38bdf8" stroke-dasharray="2 2" stroke-width="1.2" />
+                      <text x="208" y="42" text-anchor="end" fill="#38bdf8" font-size="7.5" font-family="JetBrains Mono">DC offset</text>
+                      <path id="ch1-wave-path" d="" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Context Menu Title + Soft-Key Legend Bar (F1 - F6) -->
+              <div class="mt-2.5 pt-2 border-t border-slate-800 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] px-0.5">
+                  <span class="text-sky-300 font-bold">תפריט מקשי F1–F6: <span id="softkey-menu-title" class="text-white">בחירת צורת גל (Waveform)</span></span>
+                  <span id="softkey-menu-hint" class="text-slate-400">לחץ F1–F6 או המקשים הפיזיים מתחת למסך</span>
+                </div>
+                <div id="softkey-bar" class="grid grid-cols-6 gap-1.5 text-center">
+                  <div id="f1-pill" onclick="pressSoftKey(1)" class="cursor-pointer bg-sky-950/80 border border-sky-700/50 rounded py-1 px-0.5 transition">
+                    <div class="text-[9px] text-sky-400 font-bold">F1</div>
+                    <div id="f1-label" class="text-[10px] font-bold text-white truncate">Sine</div>
+                  </div>
+                  <div id="f2-pill" onclick="pressSoftKey(2)" class="cursor-pointer bg-slate-900/90 border border-slate-700/60 rounded py-1 px-0.5 transition">
+                    <div class="text-[9px] text-slate-400 font-bold">F2</div>
+                    <div id="f2-label" class="text-[10px] font-bold text-slate-200 truncate">Square</div>
+                  </div>
+                  <div id="f3-pill" onclick="pressSoftKey(3)" class="cursor-pointer bg-slate-900/90 border border-slate-700/60 rounded py-1 px-0.5 transition">
+                    <div class="text-[9px] text-slate-400 font-bold">F3</div>
+                    <div id="f3-label" class="text-[10px] font-bold text-slate-200 truncate">Ramp</div>
+                  </div>
+                  <div id="f4-pill" onclick="pressSoftKey(4)" class="cursor-pointer bg-slate-900/90 border border-slate-700/60 rounded py-1 px-0.5 transition">
+                    <div class="text-[9px] text-slate-400 font-bold">F4</div>
+                    <div id="f4-label" class="text-[10px] font-bold text-slate-200 truncate">Pulse</div>
+                  </div>
+                  <div id="f5-pill" onclick="pressSoftKey(5)" class="cursor-pointer bg-slate-900/90 border border-slate-700/60 rounded py-1 px-0.5 transition">
+                    <div class="text-[9px] text-slate-400 font-bold">F5</div>
+                    <div id="f5-label" class="text-[10px] font-bold text-slate-200 truncate">Noise</div>
+                  </div>
+                  <div id="f6-pill" onclick="pressSoftKey(6)" class="cursor-pointer bg-slate-900/90 border border-slate-700/60 rounded py-1 px-0.5 transition">
+                    <div class="text-[9px] text-slate-400 font-bold">F6</div>
+                    <div id="f6-label" class="text-[10px] font-bold text-slate-200 truncate">ARB</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Physical F1 - F6 Soft Keys Row -->
+            <div class="grid grid-cols-6 gap-2 pt-0.5">
+              <button type="button" onclick="pressSoftKey(1)" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">F1</button>
+              <button type="button" onclick="pressSoftKey(2)" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">F2</button>
+              <button type="button" onclick="pressSoftKey(3)" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">F3</button>
+              <button type="button" onclick="pressSoftKey(4)" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">F4</button>
+              <button type="button" onclick="pressSoftKey(5)" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">F5</button>
+              <button type="button" onclick="pressSoftKey(6)" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">F6</button>
+            </div>
+          </div>
+
+          <!-- Right Side: Function Keys, Numeric Keypad & Rotary Knob (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+            <!-- Top Row: Function Buttons + Numeric Keypad + Power/Knob -->
+            <div class="grid grid-cols-12 gap-2.5 items-start">
+              <!-- Function & Parameter Buttons (5 cols) -->
+              <div class="col-span-5 bg-slate-200/80 border border-slate-300 rounded-xl p-2 space-y-1.5">
+                <div class="text-[10px] font-extrabold text-slate-600 text-center uppercase tracking-wider">Function</div>
+                <button type="button" onclick="pressFunctionKey('WAVEFORM')" class="hw-btn hw-btn-dark w-full rounded-lg py-1.5 px-1 text-[11px] font-bold cursor-pointer">Waveform</button>
+                <button type="button" onclick="pressFunctionKey('ARB')" class="hw-btn hw-btn-gray w-full rounded-lg py-1.5 px-1 text-[11px] font-bold cursor-pointer">ARB</button>
+                <button type="button" onclick="pressFunctionKey('FREQ')" class="hw-btn hw-btn-dark w-full rounded-lg py-1.5 px-1 text-[11px] font-bold cursor-pointer">FREQ/Rate</button>
+                <button type="button" onclick="pressFunctionKey('AMPL')" class="hw-btn hw-btn-dark w-full rounded-lg py-1.5 px-1 text-[11px] font-bold cursor-pointer">AMPL</button>
+                <button type="button" onclick="pressFunctionKey('OFFSET')" class="hw-btn hw-btn-dark w-full rounded-lg py-1.5 px-1 text-[11px] font-bold cursor-pointer">DC Offset</button>
+                <button type="button" onclick="pressFunctionKey('UTIL')" class="hw-btn hw-btn-dark w-full rounded-lg py-1.5 px-1 text-[11px] font-bold cursor-pointer">UTIL</button>
+                <button type="button" onclick="pressPreset()" class="hw-btn hw-btn-preset w-full rounded-lg py-1.5 px-1 text-[11px] font-extrabold cursor-pointer">Preset</button>
+              </div>
+
+              <!-- Numeric Keypad + Channel Selectors (4 cols) -->
+              <div class="col-span-4 bg-slate-200/80 border border-slate-300 rounded-xl p-2 space-y-2">
+                <div class="text-[10px] font-extrabold text-slate-600 text-center">מקלדת</div>
+                <div class="grid grid-cols-3 gap-1.5 mono-num">
+                  <button type="button" onclick="pressDigit('7')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">7</button>
+                  <button type="button" onclick="pressDigit('8')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">8</button>
+                  <button type="button" onclick="pressDigit('9')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">9</button>
+
+                  <button type="button" onclick="pressDigit('4')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">4</button>
+                  <button type="button" onclick="pressDigit('5')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">5</button>
+                  <button type="button" onclick="pressDigit('6')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">6</button>
+
+                  <button type="button" onclick="pressDigit('1')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">1</button>
+                  <button type="button" onclick="pressDigit('2')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">2</button>
+                  <button type="button" onclick="pressDigit('3')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">3</button>
+
+                  <button type="button" onclick="pressDigit('0')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">0</button>
+                  <button type="button" onclick="pressDigit('.')" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">.</button>
+                  <button type="button" onclick="pressSign()" class="hw-btn hw-btn-gray rounded-lg py-2 text-xs font-extrabold cursor-pointer">+/-</button>
+                </div>
+
+                <!-- Channel Selection Buttons CH1 / Pulse -->
+                <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-300">
+                  <button
+                    id="btn-select-ch1"
+                    type="button"
+                    onclick="selectChannel('CH1')"
+                    class="hw-btn hw-btn-ch1 rounded-lg py-1.5 text-xs font-extrabold cursor-pointer"
+                  >
+                    CH1
+                  </button>
+                  <button
+                    id="btn-select-pulse"
+                    type="button"
+                    onclick="selectChannel('PULSE')"
+                    class="hw-btn hw-btn-pulse rounded-lg py-1.5 text-xs font-extrabold cursor-pointer"
+                  >
+                    Pulse
+                  </button>
+                </div>
+              </div>
+
+              <!-- Power + Rotary Knob + Navigation Arrows (3 cols) -->
+              <div class="col-span-3 bg-slate-200/80 border border-slate-300 rounded-xl p-2 flex flex-col items-center justify-between gap-2.5">
+                <!-- POWER -->
+                <div class="w-full flex flex-col items-center">
+                  <span class="text-[10px] font-extrabold text-slate-700 mb-1">POWER</span>
+                  <button
+                    id="hw-power-btn"
+                    type="button"
+                    onclick="togglePower()"
+                    class="hw-btn hw-btn-gray w-full rounded-lg py-2 flex items-center justify-center gap-1.5 cursor-pointer"
+                    title="הדלקה / כיבוי"
+                  >
+                    <span id="hw-power-led" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-[11px] font-extrabold">⏻</span>
+                  </button>
+                </div>
+
+                <!-- Rotary Knob -->
+                <div class="flex flex-col items-center gap-1 my-0.5">
+                  <button
+                    type="button"
+                    onclick="adjustActiveParam(1)"
+                    aria-label="הגדל ערך בחוגה"
+                    class="hw-btn rotary-knob w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center relative cursor-pointer"
+                  >
+                    <span class="w-1.5 h-4 bg-slate-700 rounded-full -mt-5"></span>
+                  </button>
+                  <div class="flex gap-1 w-full">
+                    <button type="button" onclick="adjustActiveParam(-1)" class="hw-btn hw-btn-gray flex-1 rounded py-1 text-[11px] font-extrabold cursor-pointer" title="הקטן ערך">−</button>
+                    <button type="button" onclick="adjustActiveParam(1)" class="hw-btn hw-btn-gray flex-1 rounded py-1 text-[11px] font-extrabold cursor-pointer" title="הגדל ערך">+</button>
+                  </div>
+                </div>
+
+                <!-- 4-Way Navigation Arrows -->
+                <div class="grid grid-cols-3 gap-1 w-full text-center">
+                  <div></div>
+                  <button type="button" onclick="stepDigitPosition('UP')" class="hw-btn hw-btn-gray rounded py-1 text-[10px] font-extrabold cursor-pointer">▲</button>
+                  <div></div>
+                  <button type="button" onclick="stepDigitPosition('LEFT')" class="hw-btn hw-btn-gray rounded py-1 text-[10px] font-extrabold cursor-pointer">◀</button>
+                  <button type="button" onclick="stepDigitPosition('DOWN')" class="hw-btn hw-btn-gray rounded py-1 text-[10px] font-extrabold cursor-pointer">▼</button>
+                  <button type="button" onclick="stepDigitPosition('RIGHT')" class="hw-btn hw-btn-gray rounded py-1 text-[10px] font-extrabold cursor-pointer">▶</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Numeric Entry Buffer Bar -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs border border-slate-700">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">הזנה ידנית:</span>
+                <span id="keypad-buffer-display" class="mono-num font-bold text-amber-300 bg-slate-800 px-2.5 py-0.5 rounded border border-slate-700 min-w-[78px] text-center">—</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="applyKeypadBuffer()" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px] cursor-pointer">אשר ערך</button>
+                <button type="button" onclick="clearKeypadBuffer()" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer">נקה</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Front Panel: Output Enable Switches, BNC Connectors, USB & ±42 Vpk Safety -->
+        <div class="bg-slate-200/90 border border-slate-300 rounded-2xl p-3 sm:p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
+            <!-- CH1 Output (3 cols) -->
+            <div class="sm:col-span-3 bg-amber-300/45 border border-amber-500/50 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+              <div class="flex items-center gap-2 w-full justify-between px-1">
+                <span class="text-xs font-extrabold text-slate-900">CH1</span>
+                <button
+                  id="btn-out-ch1"
+                  type="button"
+                  onclick="toggleOutput('CH1')"
+                  class="hw-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  <span id="led-out-ch1" class="led-indicator led-off w-2.5 h-2.5 rounded-full"></span>
+                  <span id="txt-out-ch1">OFF</span>
+                </button>
+              </div>
+              <div onclick="toggleOutput('CH1')" class="cursor-pointer bnc-jack w-12 h-12 rounded-full flex items-center justify-center border-2 border-amber-600">
+                <div class="bnc-inner w-7 h-7 rounded-full flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-amber-200"></div>
+                </div>
+              </div>
+              <span class="mono-num text-[11px] font-bold text-slate-800">50Ω</span>
+            </div>
+
+            <!-- Pulse Output (3 cols) -->
+            <div class="sm:col-span-3 bg-fuchsia-400/25 border border-fuchsia-500/50 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+              <div class="flex items-center gap-2 w-full justify-between px-1">
+                <span class="text-xs font-extrabold text-slate-900">Pulse</span>
+                <button
+                  id="btn-out-pulse"
+                  type="button"
+                  onclick="toggleOutput('PULSE')"
+                  class="hw-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  <span id="led-out-pulse" class="led-indicator led-off w-2.5 h-2.5 rounded-full"></span>
+                  <span id="txt-out-pulse">OFF</span>
+                </button>
+              </div>
+              <div onclick="toggleOutput('PULSE')" class="cursor-pointer bnc-jack w-12 h-12 rounded-full flex items-center justify-center border-2 border-fuchsia-600">
+                <div class="bnc-inner w-7 h-7 rounded-full flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-fuchsia-200"></div>
+                </div>
+              </div>
+              <span class="mono-num text-[11px] font-bold text-slate-800">50Ω</span>
+            </div>
+
+            <!-- Sync Output (3 cols) -->
+            <div class="sm:col-span-3 bg-emerald-400/30 border border-emerald-600/45 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+              <div class="flex items-center gap-2 w-full justify-between px-1">
+                <span class="text-xs font-extrabold text-slate-900">Sync</span>
+                <button
+                  id="btn-sync-toggle"
+                  type="button"
+                  onclick="toggleSyncMode()"
+                  class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[10px] font-bold mono-num cursor-pointer"
+                  title="החלף מקור סינכרון TTL"
+                >
+                  <span id="sync-status-pill">TTL·CH1</span>
+                </button>
+              </div>
+              <div onclick="toggleSyncMode()" class="cursor-pointer bnc-jack w-12 h-12 rounded-full flex items-center justify-center border-2 border-emerald-700">
+                <div class="bnc-inner w-7 h-7 rounded-full flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-emerald-200"></div>
+                </div>
+              </div>
+              <span class="mono-num text-[11px] font-bold text-slate-800">TTL</span>
+            </div>
+
+            <!-- Front USB Port + ±42 Vpk Safety Notice (3 cols) -->
+            <div class="sm:col-span-3 bg-white/85 border border-rose-300 rounded-xl p-2.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-rose-700 font-extrabold text-xs">
+                  <span>⚠️</span>
+                  <span class="mono-num">±42 Vpk</span>
+                </div>
+                <div class="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-bold text-slate-700">
+                  <span>🔌</span>
+                  <span>USB Host</span>
+                </div>
+              </div>
+              <p class="text-[11px] leading-snug text-slate-700">
+                מתח שיא מרבי מותר בין יציאה לאדמה: <strong class="mono-num text-rose-700">±42 Vpk</strong>. אין לחבר מקורות מתח חיצוניים ליציאות.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Status, Quick Controls & Lab Walkthrough (4 cols on xl) -->
+      <aside class="xl:col-span-4 space-y-4">
+        <!-- Live Hebrew Status & Feedback Card -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">חיווי פעולה והנחיה חיה</h2>
+            <span id="feedback-tag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">מוכן לעבודה</span>
+          </div>
+          <p id="live-status-message" class="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            ערוץ <strong class="text-amber-700">CH1</strong> נבחר כברירת מחדל. ניתן לשנות פרמטרים באמצעות החוגה, המקלדת הנומרית או קיצורי ההגדרה המהירה למטה.
+          </p>
+
+          <!-- Quick Lab Parameter Helper -->
+          <div class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+              <span>תדר ערוץ <span id="quick-ch-label" class="text-amber-700">CH1</span>:</span>
+              <span id="quick-freq-val" class="mono-num text-slate-900">1.000 kHz</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="setQuickFreq(100)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">100 Hz</button>
+              <button type="button" onclick="setQuickFreq(1000)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">1 kHz</button>
+              <button type="button" onclick="setQuickFreq(10000)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">10 kHz</button>
+              <button type="button" onclick="setQuickFreq(100000)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">100 kHz</button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 pt-1">
+              <span>משרעת (AMPL):</span>
+              <span id="quick-ampl-val" class="mono-num text-slate-900">3.000 Vpp</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="setQuickAmpl(1)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">1 Vpp</button>
+              <button type="button" onclick="setQuickAmpl(2)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">2 Vpp</button>
+              <button type="button" onclick="setQuickAmpl(3)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">3 Vpp</button>
+              <button type="button" onclick="setQuickAmpl(5)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 mono-num cursor-pointer">5 Vpp</button>
+            </div>
+
+            <!-- Impedance Matching Toggle -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+              <div>
+                <div class="text-xs font-extrabold text-slate-800">תיאום עכבות (Load)</div>
+                <div class="text-[11px] text-slate-500">מול כניסת אוסילוסקופ <span class="mono-num">1MΩ</span> יש לבחור <span class="mono-num">High-Z</span></div>
+              </div>
+              <button
+                id="btn-quick-load"
+                type="button"
+                onclick="toggleLoad(state.activeChannel)"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 mono-num cursor-pointer"
+              >
+                High-Z
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab Walkthrough Card: 1 kHz / 3.000 Vpp Sine Wave -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-slate-900">כרטיס עבודה: גל סינוס 1 kHz, 3 Vpp</h2>
+            <button
+              type="button"
+              onclick="runGuidedSinePreset()"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm cursor-pointer"
+            >
+              הפעל תרחיש אוטומטי
+            </button>
+          </div>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal list-inside leading-relaxed">
+            <li>בחר ערוץ ראשי <strong class="text-slate-900">CH1</strong> וודא שצורת הגל היא <strong class="text-slate-900">Sine</strong>.</li>
+            <li>הגדר תדר <strong class="mono-num text-slate-900">1.000 kHz</strong> ומשרעת <strong class="mono-num text-slate-900">3.000 Vpp</strong>.</li>
+            <li>וודא עומס <strong class="mono-num text-emerald-700">High-Z</strong> כדי למנוע קריאה כפולה באוסילוסקופ (<span class="mono-num">6 Vpp</span> במקום <span class="mono-num">3 Vpp</span> בעומס <span class="mono-num">50Ω</span>).</li>
+            <li>לחץ על לחצן ההפעלה של <strong class="text-amber-700">CH1</strong> כדי להדליק את נורית המוצא (<span class="font-bold">ON</span>).</li>
+          </ol>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              onclick="runPulseScenario()"
+              class="py-2 px-2.5 rounded-xl text-xs font-bold bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-950 border border-fuchsia-300 cursor-pointer"
+            >
+              פולס 500 µs בערוץ Pulse
+            </button>
+            <button
+              type="button"
+              onclick="runImpedanceCheckScenario()"
+              class="py-2 px-2.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-950 border border-sky-300 cursor-pointer"
+            >
+              בדיקת עומס 50Ω מול High-Z
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Expanded Lab Scenarios & Manual Explanations (5 Scenarios + Troubleshooting Guide) -->
+    <section class="bg-white/95 rounded-3xl p-4 sm:p-6 shadow-xl border border-slate-200 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3.5">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">מדריך מעבדה מעשי · GW INSTEK MFG-2110</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">תרחישי מעבדה מודרכים, הסברי עומסים ובטיחות ופתרון תקלות</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600">
+          לחץ על <strong>„הפעל תרחיש“</strong> בכל כרטיס כדי לטעון את ההגדרה בפאנל הקדמי ולתרגל שלב אחר שלב.
+        </p>
+      </div>
+
+      <!-- 5 Lab Scenarios Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Scenario 1 -->
+        <article class="rounded-2xl border border-amber-300/80 bg-amber-50/40 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">תרחיש 1 · בסיסי</span>
+              <span class="mono-num text-xs font-bold text-amber-900">CH1 · 1 kHz · 3 Vpp</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">גל סינוס בסיסי בערוץ CH1</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              הכנת אות ייחוס נקי למדידה באוסילוסקופ: ודא ש-<span class="font-bold">CH1</span> מסומן כערוץ פעיל, צורת הגל היא <span class="mono-num font-semibold">Sine</span>, המשרעת <span class="mono-num font-semibold">3.000 Vpp</span> והעומס <span class="mono-num font-semibold">High-Z</span>.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+              <li>בחר <strong>CH1</strong> ולחץ <strong>Waveform</strong> ← <strong>F1 (Sine)</strong>.</li>
+              <li>הגדר תדר <span class="mono-num">1.000 kHz</span> ומשרעת <span class="mono-num">3.000 Vpp</span>.</li>
+              <li>הפעל את יציאת <strong>CH1</strong> (<span class="font-bold">ON</span>).</li>
+            </ul>
+          </div>
+          <button type="button" onclick="runGuidedSinePreset()" class="hw-btn w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">
+            הפעל תרחיש 1 (סינוס 1 kHz, 3 Vpp)
+          </button>
+        </article>
+
+        <!-- Scenario 2 -->
+        <article class="rounded-2xl border border-fuchsia-300/80 bg-fuchsia-50/40 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-fuchsia-600 text-white">תרחיש 2 · פולסים</span>
+              <span class="mono-num text-xs font-bold text-fuchsia-900">PULSE · WIDTH &amp; Edges</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">הגדרת ערוץ Pulse, רוחב וקצוות</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              ערוץ הפולסים הייעודי מאפשר שליטה מדויקת ברוחב הפולס (<span class="mono-num font-semibold">WIDTH</span>), בזמן העלייה (<span class="mono-num font-semibold">Lead Edge</span>) ובזמן הירידה (<span class="mono-num font-semibold">Trail Edge</span>).
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+              <li>לחץ על בורר הערוץ <strong>Pulse</strong> והדלק את מוצא <strong>Pulse</strong>.</li>
+              <li>בחר <strong>WIDTH</strong> (<span class="mono-num">500.00 µs</span>) והתאם קצוות עלייה/ירידה.</li>
+              <li>השווה את הגרף העליון במסך מול הגרף התחתון של <span class="mono-num">CH1</span>.</li>
+            </ul>
+          </div>
+          <button type="button" onclick="runPulseScenario()" class="hw-btn w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-fuchsia-600 hover:bg-fuchsia-500 text-white cursor-pointer">
+            הפעל תרחיש 2 (Pulse 500 µs וקצוות)
+          </button>
+        </article>
+
+        <!-- Scenario 3 -->
+        <article class="rounded-2xl border border-emerald-300/80 bg-emerald-50/40 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">תרחיש 3 · סנכרון</span>
+              <span class="mono-num text-xs font-bold text-emerald-900">Sync TTL → Ext Trig</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">תצוגה באוסילוסקופ וסנכרון Sync (TTL)</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              בעבודה עם אותות משתנים או פולסים צרים, חיבור יציאת <span class="mono-num font-semibold">Sync (TTL)</span> לכניסת הטריגר החיצוני (<span class="mono-num font-semibold">Ext Trig</span>) באוסילוסקופ מייצב את התמונה על המסך.
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+              <li>לחץ על <strong>Sync</strong> בפאנל התחתון לבחירת מקור הסנכרון (<span class="mono-num">TTL·CH1</span> או <span class="mono-num">TTL·PULSE</span>).</li>
+              <li>חבר כבל BNC מ-<span class="mono-num">Sync (TTL)</span> ל-<strong>Ext Trig</strong> באוסילוסקופ.</li>
+              <li>הגדר באוסילוסקופ מקור טריגר חיצוני (<span class="mono-num">EXT</span>) וקצה עולה.</li>
+            </ul>
+          </div>
+          <button type="button" onclick="runSyncScopeScenario()" class="hw-btn w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">
+            הפעל תרחיש 3 (סנכרון Sync TTL לאוסילוסקופ)
+          </button>
+        </article>
+
+        <!-- Scenario 4 -->
+        <article class="rounded-2xl border border-sky-300/80 bg-sky-50/50 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-700 text-white">תרחיש 4 · מלכודת מעבדה</span>
+              <span class="mono-num text-xs font-bold text-sky-900">50Ω vs High-Z (1MΩ)</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">מלכודת תיאום עכבות: למה מופיע מתח כפול?</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              המחולל מניח שבעומס <span class="mono-num font-bold">50Ω</span> מחובר נגד עומס <span class="mono-num font-bold">50Ω</span> אמיתי שמחלק את המתח לחצי. כשמחברים ישירות לכניסת אוסילוסקופ בעלת עכבה גבוהה (<span class="mono-num font-bold">1MΩ / High-Z</span>) בזמן שהמחולל מוגדר על <span class="mono-num font-bold">50Ω</span> — האוסילוסקופ יראה <strong>מתח כפול</strong> (למשל <span class="mono-num font-bold">6 Vpp</span> במקום <span class="mono-num font-bold">3 Vpp</span>).
+            </p>
+            <p class="text-xs text-sky-950 bg-sky-100/80 border border-sky-200 rounded-xl p-2">
+              <strong>הכלל במעבדה:</strong> לחיבור ישיר לאוסילוסקופ (<span class="mono-num">1MΩ</span>) הגדר <span class="mono-num font-bold">High-Z</span>. לעבודה עם כבל מתואם ונגד <span class="mono-num font-bold">50Ω</span> הגדר <span class="mono-num font-bold">50Ω</span>.
+            </p>
+          </div>
+          <button type="button" onclick="runImpedanceCheckScenario()" class="hw-btn w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-700 hover:bg-sky-600 text-white cursor-pointer">
+            הפעל תרחיש 4 (הדגמת 50Ω מול High-Z)
+          </button>
+        </article>
+
+        <!-- Scenario 5 -->
+        <article class="rounded-2xl border border-rose-300/80 bg-rose-50/45 p-4 flex flex-col justify-between gap-3 md:col-span-2 xl:col-span-2">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">תרחיש 5 · DC Offset ובטיחות</span>
+              <span class="mono-num text-xs font-bold text-rose-900">Max ±42 Vpk · Grounding · Preset</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">היסט DC, מגבלת בטיחות ±42 Vpk, הארקה ואיפוס Preset</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-700 leading-relaxed">
+              <div class="bg-white/80 border border-rose-200 rounded-xl p-2.5">
+                <div class="font-extrabold text-slate-900 mb-0.5">היסט DC Offset</div>
+                מוסיף רכיב מתח ישר (<span class="mono-num">Vdc</span>) ומזיז את קו האמצע של האות למעלה או למטה. שימושי לקיטוב מעגלים חד-קוטביים.
+              </div>
+              <div class="bg-white/80 border border-rose-200 rounded-xl p-2.5">
+                <div class="font-extrabold text-rose-800 mb-0.5">גבול בטיחות ±42 Vpk והארקה</div>
+                אין לחרוג מ-<span class="mono-num font-bold">±42 Vpk</span> בין יציאה לאדמה ואין להזין מתח חיצוני אל יציאות המחולל. ודא הארקת מגן תקינה לשקע החשמל.
+              </div>
+              <div class="bg-white/80 border border-rose-200 rounded-xl p-2.5">
+                <div class="font-extrabold text-slate-900 mb-0.5">איפוס בטוח עם Preset</div>
+                בתחילת תרגיל חדש לחץ על <strong>Preset</strong> כדי לאפס היסטי DC, מופעים ועומסים ולמנוע „הפתעות“ מניסוי קודם.
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="runDcOffsetSafetyScenario()" class="hw-btn w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">
+            הפעל תרחיש 5 (הדגמת DC Offset +1.5 Vdc וגל סינוס)
+          </button>
+        </article>
+      </div>
+
+      <!-- Quick Troubleshooting Table from Lab Manual -->
+      <div class="space-y-2.5 pt-2 border-t border-slate-200">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">מדריך פתרון תקלות מהיר מהמעבדה (5 תופעות נפוצות)</h3>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-right text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="py-2.5 px-3.5 font-extrabold">תופעה במעבדה</th>
+                <th class="py-2.5 px-3.5 font-extrabold">סיבה אפשרית</th>
+                <th class="py-2.5 px-3.5 font-extrabold">פתרון מהיר</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">1. אין אות כלל באוסילוסקופ</td>
+                <td class="py-2.5 px-3.5">מוצא הערוץ (<span class="mono-num">CH1</span> או <span class="mono-num">Pulse</span>) כבוי (<span class="mono-num">OFF</span>), המשרעת על <span class="mono-num">0V</span>, או כבל BNC מנותק/תקול.</td>
+                <td class="py-2.5 px-3.5">הדלק את לחצן המוצא של הערוץ (<span class="font-bold text-emerald-700">ON</span>), בדוק משרעת באוסילוסקופ וודא חיבור תקין.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">2. קריאת מתח כפולה (למשל 6 Vpp במקום 3 Vpp)</td>
+                <td class="py-2.5 px-3.5">המחולל מוגדר על <span class="mono-num">50Ω</span> אך מחובר לכניסת אוסילוסקופ <span class="mono-num">High-Z (1MΩ)</span> ללא נגד סיום <span class="mono-num">50Ω</span>.</td>
+                <td class="py-2.5 px-3.5">שנה את הגדרת העומס במחולל ל-<strong class="text-sky-800">High-Z</strong> (דרך <span class="mono-num">AMPL</span> → <span class="mono-num">F3</span> או כפתור <span class="mono-num">Load</span>).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">3. שינוי פרמטר משנה את הערוץ הלא נכון</td>
+                <td class="py-2.5 px-3.5">הערוץ הפעיל לעריכה שונה מזה שחשבת (למשל <span class="mono-num">Pulse</span> במקום <span class="mono-num">CH1</span>).</td>
+                <td class="py-2.5 px-3.5">לחץ על מקש הערוץ המבוקש (<strong>CH1</strong> או <strong>Pulse</strong>) וודא את המסגרת המודגשת במסך.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">4. גל „רץ“ או טריגר לא יציב באוסילוסקופ</td>
+                <td class="py-2.5 px-3.5">סנכרון הטריגר אינו נעול על האות או שקיים היסט/תדר משתנה ללא סינכרון מתאים.</td>
+                <td class="py-2.5 px-3.5">חבר את יציאת <strong class="text-emerald-700">Sync (TTL)</strong> לכניסת <span class="mono-num">Ext Trig</span> באוסילוסקופ והתאם את מקור הסנכרון.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">5. שאריות הגדרות מניסוי קודם (Offset / תדר / פולס)</td>
+                <td class="py-2.5 px-3.5">המכשיר שמר היסט <span class="mono-num">DC Offset</span>, מופע או רוחב פולס מהקבוצה הקודמת.</td>
+                <td class="py-2.5 px-3.5">לחץ על <strong class="text-emerald-700">Preset</strong> בתחילת העבודה לאיפוס נקי וידוע מראש.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Free Hosting & Publishing Guide Modal -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">מדריך פרסום מהיר</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">איך להעלות קובץ HTML יחיד לאינטרנט בחינם?</h3>
+        </div>
+        <button type="button" onclick="closePublishModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        הסימולטור כולו שמור בקובץ <span class="mono-num font-bold text-slate-900">index.html</span> אחד (שמור את הקובץ בשם <span class="mono-num font-bold">index.html</span>). לא צריך שרת או מערכת מורכבת כדי להעלות אותו:
+      </p>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
+          <div class="font-extrabold text-slate-900">1. Netlify Drop (הכי מהיר — גרירה בלבד)</div>
+          <p class="text-slate-600">שים את קובץ <span class="mono-num font-semibold">index.html</span> בתוך תיקייה חדשה, היכנס ל-<span class="mono-num font-semibold">app.netlify.com/drop</span> וגרור את התיקייה לדפדפן. תקבל קישור חי תוך שניות.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
+          <div class="font-extrabold text-slate-900">2. GitHub Pages (חינמי וקבוע לפרויקטים)</div>
+          <p class="text-slate-600">צור מאגר (Repository) חדש ב-GitHub, העלה את <span class="mono-num font-semibold">index.html</span>, והפעל את <span class="mono-num font-semibold">Settings → Pages</span> מתוך הענף הראשי (<span class="mono-num font-semibold">main</span>).</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1">
+          <div class="font-extrabold text-slate-900">3. Cloudflare Pages / Vercel</div>
+          <p class="text-slate-600">חיבור המאגר או העלאה ישירה מעניקים כתובת HTTPS מהירה ללא עלות וללא הגבלות עריכה.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closePublishModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold cursor-pointer">הבנתי, חזרה לסימולטור</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Application State for GW INSTEK MFG-2110 Simulation
+     */
+    const state = {
+      powerOn: true,
+      activeChannel: 'CH1', // 'CH1' or 'PULSE'
+      activeParam: 'FREQ',    // 'FREQ', 'AMPL', 'OFFSET', 'PHASE', 'WIDTH', 'LEAD', 'TRAIL'
+      menuMode: 'WAVEFORM',   // 'WAVEFORM', 'FREQ', 'AMPL', 'OFFSET', 'UTIL'
+      amplUnit: 'Vpp',        // 'Vpp' or 'Vrms'
+      syncSource: 'CH1',      // 'CH1' or 'PULSE'
+      keypadBuffer: '',
+      digitStepIndex: 1,      // 0: coarse (x10), 1: medium (x1), 2: fine (x0.1)
+      ch1: {
+        waveform: 'Sine',     // 'Sine', 'Square', 'Ramp', 'Pulse', 'Noise', 'ARB'
+        freqHz: 1000,         // in Hz (default 1.000 kHz)
+        amplVpp: 3.0,         // stored internally in Vpp
+        offsetVdc: 0.0,       // in Vdc
+        phaseDeg: 0.0,        // in degrees
+        load: 'High-Z',       // 'High-Z' or '50Ω'
+        outputOn: false
+      },
+      pulse: {
+        waveform: 'Pulse',
+        freqHz: 1000,         // in Hz (default 1.000 kHz)
+        amplVpp: 2.0,         // stored internally in Vpp
+        widthUs: 500.0,       // in microseconds
+        leadNs: 20.0,         // in nanoseconds
+        trailNs: 20.0,        // in nanoseconds
+        phaseDeg: 0.0,        // in degrees
+        offsetVdc: 0.0,       // in Vdc
+        load: 'High-Z',       // 'High-Z' or '50Ω'
+        outputOn: false
+      }
+    };
+
+    function getActiveChannelObj() {
+      return state.activeChannel === 'CH1' ? state.ch1 : state.pulse;
+    }
+
+    function formatFrequency(hz) {
+      if (hz >= 1e6) return `${(hz / 1e6).toFixed(3)} MHz`;
+      if (hz >= 1e3) return `${(hz / 1e3).toFixed(3)} kHz`;
+      return `${hz.toFixed(1)} Hz`;
+    }
+
+    function formatAmplitude(vpp, waveform = 'Sine') {
+      if (state.amplUnit === 'Vrms') {
+        const factor = waveform === 'Sine' ? 1 / (2 * Math.SQRT2) : 0.5;
+        return `${(vpp * factor).toFixed(3)} Vrms`;
+      }
+      return `${vpp.toFixed(3)} Vpp`;
+    }
+
+    function formatPeriod(hz) {
+      const periodSec = 1 / Math.max(hz, 1);
+      if (periodSec >= 1) return `T=${periodSec.toFixed(2)}s`;
+      if (periodSec >= 1e-3) return `T=${(periodSec * 1e3).toFixed(2)}ms`;
+      if (periodSec >= 1e-6) return `T=${(periodSec * 1e6).toFixed(2)}µs`;
+      return `T=${(periodSec * 1e9).toFixed(1)}ns`;
+    }
+
+    function setStatusFeedback(message, tagText = 'עודכן', tagStyle = 'bg-blue-100 text-blue-800') {
+      document.getElementById('live-status-message').innerHTML = message;
+      const tag = document.getElementById('feedback-tag');
+      tag.textContent = tagText;
+      tag.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${tagStyle}`;
+    }
+
+    function togglePower() {
+      state.powerOn = !state.powerOn;
+      renderAll();
+      if (state.powerOn) {
+        setStatusFeedback('המכשיר הופעל והמסך המפוצל מוכן להגדרה.', 'מופעל', 'bg-emerald-100 text-emerald-800');
+      } else {
+        setStatusFeedback('המכשיר כבוי כעת. לחץ על <strong>POWER</strong> להפעלה מחדש.', 'כבוי', 'bg-slate-200 text-slate-700');
+      }
+    }
+
+    function selectChannel(ch) {
+      if (!state.powerOn) return;
+      state.activeChannel = ch;
+      state.keypadBuffer = '';
+      if (ch === 'PULSE' && state.activeParam === 'PHASE') {
+        state.activeParam = 'WIDTH';
+      }
+      if (ch === 'CH1' && ['WIDTH', 'LEAD', 'TRAIL'].includes(state.activeParam)) {
+        state.activeParam = 'FREQ';
+      }
+      renderAll();
+      setStatusFeedback(
+        `המיקוד עבר לערוץ <strong class="${ch === 'CH1' ? 'text-amber-700' : 'text-fuchsia-700'}">${ch === 'CH1' ? 'CH1 (ערוץ ראשי)' : 'Pulse (ערוץ פולסים)'}</strong>. תפריט <span class="mono-num">F1–F6</span> עודכן לערוץ זה.`,
+        ch
+      );
+    }
+
+    function selectChannelAndParam(ch, param) {
+      if (!state.powerOn) return;
+      state.activeChannel = ch;
+      state.activeParam = param;
+      state.keypadBuffer = '';
+      if (param === 'FREQ') state.menuMode = 'FREQ';
+      else if (param === 'AMPL') state.menuMode = 'AMPL';
+      else if (param === 'OFFSET') state.menuMode = 'OFFSET';
+      else if (param === 'PHASE') state.menuMode = 'UTIL';
+      renderAll();
+      setStatusFeedback(`נבחר פרמטר <strong>${param}</strong> בערוץ <strong>${ch}</strong>.`);
+    }
+
+    function pressFunctionKey(mode) {
+      if (!state.powerOn) return;
+      state.menuMode = mode;
+      state.keypadBuffer = '';
+
+      if (mode === 'FREQ') state.activeParam = 'FREQ';
+      else if (mode === 'AMPL') state.activeParam = 'AMPL';
+      else if (mode === 'OFFSET') state.activeParam = 'OFFSET';
+      else if (mode === 'WAVEFORM' && state.activeChannel === 'PULSE') {
+        state.activeParam = 'WIDTH';
+      }
+
+      renderAll();
+
+      const labels = {
+        WAVEFORM: 'תפריט <strong>Waveform</strong> נפתח ב-<code>F1–F6</code>: בחר צורת גל לערוץ הפעיל או לחץ F6 ל-ARB.',
+        ARB: 'תפריט <strong>ARB</strong> נפתח: בחר תבנית גל או חזור לצורות גל תקניות דרך <code>F1–F6</code>.',
+        FREQ: 'תפריט <strong>FREQ/Rate</strong> נפתח: בחר יחידת תדר (<code>Hz / kHz / MHz</code>) ב-<code>F1–F3</code> או הזן ספרות במקלדת ואשר.',
+        AMPL: 'תפריט <strong>AMPL</strong> נפתח: בחר יחידה (<code>Vpp / Vrms</code>) או עומס (<code>High-Z / 50Ω</code>) ב-<code>F1–F4</code>.',
+        OFFSET: 'תפריט <strong>DC Offset</strong> נפתח: לחץ <code>F1</code> לאיפוס <code>0.000 Vdc</code>, שנה קוטביות (<code>+/-</code>) או סובב את החוגה.',
+        UTIL: 'תפריט <strong>UTIL</strong> נפתח: גישה מהירה ל-<code>Load (50Ω/High-Z)</code>, <code>Phase</code>, מקור <code>Sync TTL</code> ואיפוס <code>Preset</code>.'
+      };
+      setStatusFeedback(labels[mode] || 'התפריט עודכן.', mode);
+    }
+
+    function pressSoftKey(num) {
+      if (!state.powerOn) return;
+      const chObj = getActiveChannelObj();
+
+      // 1) WAVEFORM or ARB menu
+      if (state.menuMode === 'WAVEFORM' || state.menuMode === 'ARB') {
+        if (state.activeChannel === 'CH1') {
+          const map = { 1: 'Sine', 2: 'Square', 3: 'Ramp', 4: 'Pulse', 5: 'Noise', 6: 'ARB' };
+          if (map[num]) {
+            chObj.waveform = map[num];
+            renderAll();
+            setStatusFeedback(`צורת הגל בערוץ <strong>CH1</strong> הוגדרה ל-<strong>${chObj.waveform}</strong> (מקש F${num}).`);
+          }
+          return;
+        } else {
+          // On PULSE channel, F1-F6 provide quick pulse parameter focus or ARB toggle
+          if (num === 1) state.activeParam = 'WIDTH';
+          else if (num === 2) state.activeParam = 'LEAD';
+          else if (num === 3) state.activeParam = 'TRAIL';
+          else if (num === 4) state.activeParam = 'FREQ';
+          else if (num === 5) state.activeParam = 'AMPL';
+          else if (num === 6) state.activeParam = 'OFFSET';
+          renderAll();
+          setStatusFeedback(`ערוץ <strong>Pulse</strong>: פרמטר <strong>${state.activeParam}</strong> נבחר לכוונון (מקש F${num}).`);
+          return;
+        }
+      }
+
+      // 2) FREQ/Rate menu: F1=Hz, F2=kHz, F3=MHz, F4=Step-, F5=Step+, F6=Back to Waveforms
+      if (state.menuMode === 'FREQ') {
+        if (num === 1 || num === 2 || num === 3) {
+          const unitMult = num === 1 ? 1 : num === 2 ? 1000 : 1e6;
+          const unitLabel = num === 1 ? 'Hz' : num === 2 ? 'kHz' : 'MHz';
+          if (state.keypadBuffer) {
+            const parsed = parseFloat(state.keypadBuffer);
+            if (!Number.isNaN(parsed) && parsed > 0) {
+              chObj.freqHz = Math.min(25e6, Math.max(1, parsed * unitMult));
+              state.keypadBuffer = '';
+              renderAll();
+              setStatusFeedback(`תדר ערוץ <strong>${state.activeChannel}</strong> נקבע ל-<strong>${formatFrequency(chObj.freqHz)}</strong>.`);
+              return;
+            }
+          }
+          // Scale current frequency into chosen unit band or step cleanly
+          const currentInUnit = chObj.freqHz / unitMult;
+          const targetInUnit = currentInUnit < 0.1 || currentInUnit > 1000 ? 1 : currentInUnit;
+          chObj.freqHz = Math.min(25e6, Math.max(1, targetInUnit * unitMult));
+          renderAll();
+          setStatusFeedback(`סקאלת תדר בערוץ <strong>${state.activeChannel}</strong> הותאמה ל-<strong>${unitLabel}</strong> (<span class="mono-num">${formatFrequency(chObj.freqHz)}</span>).`);
+          return;
+        }
+        if (num === 4) { stepDigitPosition('LEFT'); return; }
+        if (num === 5) { stepDigitPosition('RIGHT'); return; }
+        if (num === 6) { pressFunctionKey('WAVEFORM'); return; }
+      }
+
+      // 3) AMPL menu: F1=Vpp, F2=Vrms, F3=High-Z, F4=50Ω, F5=0V, F6=Waveforms
+      if (state.menuMode === 'AMPL') {
+        if (num === 1) {
+          state.amplUnit = 'Vpp';
+          if (state.keypadBuffer) {
+            const v = Math.abs(parseFloat(state.keypadBuffer));
+            if (!Number.isNaN(v) && v > 0) chObj.amplVpp = Math.min(20, Math.max(0.01, v));
+            state.keypadBuffer = '';
+          }
+          renderAll();
+          setStatusFeedback(`יחידת המשרעת הוגדרה ל-<strong>Vpp</strong>.`);
+          return;
+        }
+        if (num === 2) {
+          state.amplUnit = 'Vrms';
+          if (state.keypadBuffer) {
+            const vrms = Math.abs(parseFloat(state.keypadBuffer));
+            if (!Number.isNaN(vrms) && vrms > 0) {
+              const factor = chObj.waveform === 'Sine' ? 2 * Math.SQRT2 : 2;
+              chObj.amplVpp = Math.min(20, Math.max(0.01, vrms * factor));
+            }
+            state.keypadBuffer = '';
+          }
+          renderAll();
+          setStatusFeedback(`יחידת המשרעת הוגדרה ל-<strong>Vrms</strong>.`);
+          return;
+        }
+        if (num === 3) {
+          chObj.load = 'High-Z';
+          renderAll();
+          setStatusFeedback(`עומס ערוץ <strong>${state.activeChannel}</strong> נקבע ל-<strong>High-Z</strong> (התאמה לכניסת אוסילוסקופ <span class="mono-num">1MΩ</span>).`, 'High-Z', 'bg-emerald-100 text-emerald-800');
+          return;
+        }
+        if (num === 4) {
+          chObj.load = '50Ω';
+          renderAll();
+          setStatusFeedback(`⚠️ עומס ערוץ <strong>${state.activeChannel}</strong> נקבע ל-<strong>50Ω</strong>. ללא עומס <span class="mono-num">50Ω</span> חיצוני, המתח באוסילוסקופ יהיה כפול.`, '50Ω', 'bg-amber-100 text-amber-800');
+          return;
+        }
+        if (num === 5) {
+          chObj.amplVpp = 0.0;
+          renderAll();
+          setStatusFeedback(`משרעת ערוץ <strong>${state.activeChannel}</strong> אופסה ל-<strong>0.000</strong>.`);
+          return;
+        }
+        if (num === 6) { pressFunctionKey('WAVEFORM'); return; }
+      }
+
+      // 4) DC OFFSET menu: F1=0.000 Vdc, F2=+1.0 Vdc, F3=-1.0 Vdc, F4=Step-, F5=Step+, F6=Waveforms
+      if (state.menuMode === 'OFFSET') {
+        if (num === 1) {
+          chObj.offsetVdc = 0.0;
+          state.keypadBuffer = '';
+          renderAll();
+          setStatusFeedback(`היסט DC בערוץ <strong>${state.activeChannel}</strong> אופס ל-<strong>0.000 Vdc</strong>.`);
+          return;
+        }
+        if (num === 2) {
+          chObj.offsetVdc = Math.min(10, Number((chObj.offsetVdc + 1.0).toFixed(3)));
+          renderAll();
+          setStatusFeedback(`היסט DC בערוץ <strong>${state.activeChannel}</strong>: <strong class="mono-num">${chObj.offsetVdc.toFixed(3)} Vdc</strong>.`);
+          return;
+        }
+        if (num === 3) {
+          chObj.offsetVdc = Math.max(-10, Number((chObj.offsetVdc - 1.0).toFixed(3)));
+          renderAll();
+          setStatusFeedback(`היסט DC בערוץ <strong>${state.activeChannel}</strong>: <strong class="mono-num">${chObj.offsetVdc.toFixed(3)} Vdc</strong>.`);
+          return;
+        }
+        if (num === 4) { stepDigitPosition('LEFT'); return; }
+        if (num === 5) { stepDigitPosition('RIGHT'); return; }
+        if (num === 6) { pressFunctionKey('WAVEFORM'); return; }
+      }
+
+      // 5) UTIL menu: F1=Load Toggle, F2=Phase Focus, F3=Sync Source Toggle, F4=Pulse Edges, F5=Preset, F6=Waveforms
+      if (state.menuMode === 'UTIL') {
+        if (num === 1) { toggleLoad(state.activeChannel); return; }
+        if (num === 2) {
+          state.activeChannel = 'CH1';
+          state.activeParam = 'PHASE';
+          renderAll();
+          setStatusFeedback(`נבחר כוונון מופע (<strong>Phase</strong>) בערוץ CH1.`);
+          return;
+        }
+        if (num === 3) { toggleSyncMode(); return; }
+        if (num === 4) {
+          state.activeChannel = 'PULSE';
+          state.activeParam = 'LEAD';
+          renderAll();
+          setStatusFeedback(`נבחרו פרמטרי קצוות הפולס (<strong>Lead / Trail Edge</strong>) בערוץ Pulse.`);
+          return;
+        }
+        if (num === 5) { pressPreset(); return; }
+        if (num === 6) { pressFunctionKey('WAVEFORM'); return; }
+      }
+    }
+
+    function toggleSyncMode() {
+      if (!state.powerOn) return;
+      state.syncSource = state.syncSource === 'CH1' ? 'PULSE' : 'CH1';
+      renderAll();
+      setStatusFeedback(`יציאת הסנכרון <strong>Sync (TTL)</strong> מסונכרנת כעת לערוץ <strong>${state.syncSource}</strong>.`, `Sync:${state.syncSource}`, 'bg-emerald-100 text-emerald-800');
+    }
+
+    function toggleLoad(ch) {
+      if (!state.powerOn) return;
+      const target = ch === 'CH1' ? state.ch1 : state.pulse;
+      target.load = target.load === 'High-Z' ? '50Ω' : 'High-Z';
+      renderAll();
+
+      if (target.load === 'High-Z') {
+        setStatusFeedback(
+          `עומס ערוץ <strong>${ch}</strong> הוגדר ל-<strong>High-Z</strong> (מותאם לכניסת אוסילוסקופ <span class="mono-num">1MΩ</span> למניעת קריאה כפולה).`,
+          'High-Z',
+          'bg-emerald-100 text-emerald-800'
+        );
+      } else {
+        setStatusFeedback(
+          `⚠️ עומס ערוץ <strong>${ch}</strong> הוגדר ל-<strong>50Ω</strong>. בחיבור לאוסילוסקופ ללא עומס <span class="mono-num">50Ω</span>, המתח הנמדד בפועל יהיה כפול (${(target.amplVpp * 2).toFixed(1)} Vpp).`,
+          '50Ω',
+          'bg-amber-100 text-amber-800'
+        );
+      }
+    }
+
+    function toggleOutput(ch) {
+      if (!state.powerOn) return;
+      const target = ch === 'CH1' ? state.ch1 : state.pulse;
+      target.outputOn = !target.outputOn;
+      renderAll();
+      setStatusFeedback(
+        `מוצא <strong class="${ch === 'CH1' ? 'text-amber-700' : 'text-fuchsia-700'}">${ch}</strong> כעת במצב <strong>${target.outputOn ? 'ON (פעיל)' : 'OFF (כבוי)'}</strong>.`,
+        target.outputOn ? `${ch} ON` : `${ch} OFF`,
+        target.outputOn ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'
+      );
+    }
+
+    function stepDigitPosition(dir) {
+      if (!state.powerOn) return;
+      if (dir === 'LEFT' || dir === 'UP') {
+        state.digitStepIndex = Math.max(0, state.digitStepIndex - 1);
+      } else if (dir === 'RIGHT' || dir === 'DOWN') {
+        state.digitStepIndex = Math.min(2, state.digitStepIndex + 1);
+      }
+      const stepNames = ['גס (×10)', 'בינוני (×1)', 'עדין (×0.1)'];
+      renderAll();
+      setStatusFeedback(`רזולוציית כוונון לחוגה: <strong>${stepNames[state.digitStepIndex]}</strong>.`);
+    }
+
+    function adjustActiveParam(direction) {
+      if (!state.powerOn) return;
+      const chObj = getActiveChannelObj();
+      const mult = [10, 1, 0.1][state.digitStepIndex];
+
+      if (state.activeParam === 'FREQ') {
+        const baseStep = chObj.freqHz >= 1000 ? 100 * mult : 10 * mult;
+        chObj.freqHz = Math.min(25e6, Math.max(1, chObj.freqHz + direction * baseStep));
+      } else if (state.activeParam === 'AMPL') {
+        const nextVal = chObj.amplVpp + direction * 0.1 * mult;
+        chObj.amplVpp = Math.min(20, Math.max(0.0, Number(nextVal.toFixed(3))));
+      } else if (state.activeParam === 'OFFSET') {
+        const nextVal = chObj.offsetVdc + direction * 0.1 * mult;
+        chObj.offsetVdc = Math.min(10, Math.max(-10, Number(nextVal.toFixed(3))));
+      } else if (state.activeParam === 'PHASE') {
+        chObj.phaseDeg = (((chObj.phaseDeg + direction * 5 * mult) % 360) + 360) % 360;
+      } else if (state.activeParam === 'WIDTH' && state.activeChannel === 'PULSE') {
+        const periodUs = 1e6 / Math.max(chObj.freqHz, 1);
+        const maxWidth = Math.max(1, periodUs * 0.9);
+        chObj.widthUs = Math.min(maxWidth, Math.max(0.1, Number((chObj.widthUs + direction * 10 * mult).toFixed(2))));
+      } else if (state.activeParam === 'LEAD' && state.activeChannel === 'PULSE') {
+        chObj.leadNs = Math.min(500, Math.max(5, Number((chObj.leadNs + direction * 5 * mult).toFixed(1))));
+      } else if (state.activeParam === 'TRAIL' && state.activeChannel === 'PULSE') {
+        chObj.trailNs = Math.min(500, Math.max(5, Number((chObj.trailNs + direction * 5 * mult).toFixed(1))));
+      }
+
+      renderAll();
+    }
+
+    function pressDigit(d) {
+      if (!state.powerOn) return;
+      if (d === '.' && state.keypadBuffer.includes('.')) return;
+      if (state.keypadBuffer.length >= 8) return;
+      state.keypadBuffer += d;
+      renderAll();
+    }
+
+    function pressSign() {
+      if (!state.powerOn) return;
+      if (state.keypadBuffer) {
+        if (state.keypadBuffer.startsWith('-')) {
+          state.keypadBuffer = state.keypadBuffer.slice(1);
+        } else {
+          state.keypadBuffer = '-' + state.keypadBuffer;
+        }
+        renderAll();
+        return;
+      }
+      // If buffer is empty and OFFSET is selected, flip offset sign directly like a lab instrument
+      if (state.activeParam === 'OFFSET') {
+        const chObj = getActiveChannelObj();
+        chObj.offsetVdc = Number((-chObj.offsetVdc).toFixed(3));
+        renderAll();
+        setStatusFeedback(`קוטביות היסט DC בערוץ <strong>${state.activeChannel}</strong> הפוכה: <strong class="mono-num">${chObj.offsetVdc.toFixed(3)} Vdc</strong>.`);
+      }
+    }
+
+    function clearKeypadBuffer() {
+      state.keypadBuffer = '';
+      renderAll();
+    }
+
+    function applyKeypadBuffer() {
+      if (!state.powerOn || !state.keypadBuffer) return;
+      const parsed = parseFloat(state.keypadBuffer);
+      if (Number.isNaN(parsed)) {
+        clearKeypadBuffer();
+        return;
+      }
+
+      const chObj = getActiveChannelObj();
+      if (state.activeParam === 'FREQ') {
+        const hzVal = parsed > 0 && parsed <= 100 ? parsed * 1000 : parsed;
+        chObj.freqHz = Math.min(25e6, Math.max(1, hzVal));
+        setStatusFeedback(`תדר ערוץ <strong>${state.activeChannel}</strong> עודכן ל-<strong>${formatFrequency(chObj.freqHz)}</strong>.`);
+      } else if (state.activeParam === 'AMPL') {
+        chObj.amplVpp = Math.min(20, Math.max(0.0, Math.abs(parsed)));
+        setStatusFeedback(`משרעת ערוץ <strong>${state.activeChannel}</strong> עודכנה ל-<strong>${formatAmplitude(chObj.amplVpp, chObj.waveform)}</strong>.`);
+      } else if (state.activeParam === 'OFFSET') {
+        chObj.offsetVdc = Math.min(10, Math.max(-10, parsed));
+        setStatusFeedback(`היסט DC בערוץ <strong>${state.activeChannel}</strong> עודכן ל-<strong>${chObj.offsetVdc.toFixed(3)} Vdc</strong>.`);
+      } else if (state.activeParam === 'PHASE') {
+        chObj.phaseDeg = (((parsed) % 360) + 360) % 360;
+        setStatusFeedback(`מופע ערוץ ${state.activeChannel} עודכן ל-<strong>${chObj.phaseDeg.toFixed(1)}°</strong>.`);
+      } else if (state.activeParam === 'WIDTH' && state.activeChannel === 'PULSE') {
+        chObj.widthUs = Math.min(100000, Math.max(0.1, Math.abs(parsed)));
+        setStatusFeedback(`רוחב פולס עודכן ל-<strong>${chObj.widthUs.toFixed(2)} µs</strong>.`);
+      } else if (state.activeParam === 'LEAD' && state.activeChannel === 'PULSE') {
+        chObj.leadNs = Math.min(1000, Math.max(5, Math.abs(parsed)));
+        setStatusFeedback(`זמן עלייה (Lead Edge) עודכן ל-<strong>${chObj.leadNs.toFixed(1)} ns</strong>.`);
+      } else if (state.activeParam === 'TRAIL' && state.activeChannel === 'PULSE') {
+        chObj.trailNs = Math.min(1000, Math.max(5, Math.abs(parsed)));
+        setStatusFeedback(`זמן ירידה (Trail Edge) עודכן ל-<strong>${chObj.trailNs.toFixed(1)} ns</strong>.`);
+      }
+
+      state.keypadBuffer = '';
+      renderAll();
+    }
+
+    function pressPreset() {
+      if (!state.powerOn) return;
+      state.activeChannel = 'CH1';
+      state.activeParam = 'FREQ';
+      state.menuMode = 'WAVEFORM';
+      state.amplUnit = 'Vpp';
+      state.syncSource = 'CH1';
+      state.keypadBuffer = '';
+      state.ch1 = {
+        waveform: 'Sine',
+        freqHz: 1000,
+        amplVpp: 1.0,
+        offsetVdc: 0.0,
+        phaseDeg: 0.0,
+        load: 'High-Z',
+        outputOn: false
+      };
+      state.pulse = {
+        waveform: 'Pulse',
+        freqHz: 1000,
+        amplVpp: 2.0,
+        widthUs: 500.0,
+        leadNs: 20.0,
+        trailNs: 20.0,
+        phaseDeg: 0.0,
+        offsetVdc: 0.0,
+        load: 'High-Z',
+        outputOn: false
+      };
+      renderAll();
+      setStatusFeedback('בוצע איפוס (<strong>Preset</strong>) להגדרות ברירת המחדל של המעבדה.', 'Preset', 'bg-emerald-100 text-emerald-800');
+    }
+
+    function setQuickFreq(hz) {
+      if (!state.powerOn) return;
+      getActiveChannelObj().freqHz = hz;
+      renderAll();
+      setStatusFeedback(`תדר ערוץ <strong>${state.activeChannel}</strong> הוגדר ל-<strong>${formatFrequency(hz)}</strong>.`);
+    }
+
+    function setQuickAmpl(vpp) {
+      if (!state.powerOn) return;
+      getActiveChannelObj().amplVpp = vpp;
+      renderAll();
+      setStatusFeedback(`משרעת ערוץ <strong>${state.activeChannel}</strong> הוגדרה ל-<strong>${vpp.toFixed(3)} Vpp</strong>.`);
+    }
+
+    function runGuidedSinePreset() {
+      state.powerOn = true;
+      state.activeChannel = 'CH1';
+      state.activeParam = 'AMPL';
+      state.menuMode = 'AMPL';
+      state.amplUnit = 'Vpp';
+      state.keypadBuffer = '';
+      state.ch1.waveform = 'Sine';
+      state.ch1.freqHz = 1000;
+      state.ch1.amplVpp = 3.0;
+      state.ch1.offsetVdc = 0.0;
+      state.ch1.phaseDeg = 0.0;
+      state.ch1.load = 'High-Z';
+      state.ch1.outputOn = true;
+      renderAll();
+      setStatusFeedback(
+        'התרחיש הופעל בהצלחה: ערוץ <strong>CH1</strong> מוציא גל <strong>Sine</strong> בתדר <strong class="mono-num">1.000 kHz</strong>, משרעת <strong class="mono-num">3.000 Vpp</strong>, עומס <strong class="mono-num">High-Z</strong> ומוצא <strong>ON</strong>.',
+        'תרחיש 1kHz / 3Vpp',
+        'bg-amber-100 text-amber-900'
+      );
+    }
+
+    function runPulseScenario() {
+      state.powerOn = true;
+      state.activeChannel = 'PULSE';
+      state.activeParam = 'WIDTH';
+      state.menuMode = 'WAVEFORM';
+      state.keypadBuffer = '';
+      state.pulse.freqHz = 1000;
+      state.pulse.amplVpp = 5.0;
+      state.pulse.widthUs = 500.0;
+      state.pulse.leadNs = 20.0;
+      state.pulse.trailNs = 20.0;
+      state.pulse.load = 'High-Z';
+      state.pulse.outputOn = true;
+      renderAll();
+      setStatusFeedback(
+        'תרחיש פולס הופעל: ערוץ <strong>Pulse</strong> מוציא פולס <strong class="mono-num">5.000 Vpp</strong> ברוחב <strong class="mono-num">500.00 µs</strong> (יחס מחזור 50% ב-<span class="mono-num">1 kHz</span>).',
+        'Pulse 500µs',
+        'bg-fuchsia-100 text-fuchsia-900'
+      );
+    }
+
+    function runImpedanceCheckScenario() {
+      state.powerOn = true;
+      state.activeChannel = 'CH1';
+      state.menuMode = 'AMPL';
+      state.ch1.waveform = 'Sine';
+      state.ch1.freqHz = 1000;
+      state.ch1.amplVpp = 3.0;
+      state.ch1.load = '50Ω';
+      state.ch1.outputOn = true;
+      renderAll();
+      setStatusFeedback(
+        'מצב בדיקת תיאום עכבות: ערוץ <strong>CH1</strong> מכוון ל-<strong class="mono-num">3.000 Vpp</strong> בעומס <strong class="mono-num">50Ω</strong>. ללא נגד <span class="mono-num">50Ω</span> במקביל לכניסת <span class="mono-num">1MΩ</span> באוסילוסקופ, יימדד <strong class="mono-num">6.000 Vpp</strong>! לחץ <code>F3</code> לשינוי ל-<strong>High-Z</strong>.',
+        'בדיקת 50Ω מול High-Z',
+        'bg-sky-100 text-sky-900'
+      );
+    }
+
+    function runSyncScopeScenario() {
+      state.powerOn = true;
+      state.activeChannel = 'PULSE';
+      state.activeParam = 'WIDTH';
+      state.menuMode = 'UTIL';
+      state.syncSource = 'PULSE';
+      state.pulse.freqHz = 2000;
+      state.pulse.amplVpp = 4.0;
+      state.pulse.widthUs = 120.0;
+      state.pulse.load = 'High-Z';
+      state.pulse.outputOn = true;
+      renderAll();
+      setStatusFeedback(
+        'תרחיש סנכרון הופעל: יציאת <strong>Sync (TTL)</strong> מסונכרנת לערוץ <strong>Pulse</strong> (<span class="mono-num">2.000 kHz</span>, רוחב <span class="mono-num">120.00 µs</span>). חבר <span class="mono-num">Sync (TTL)</span> ל-<strong>Ext Trig</strong> באוסילוסקופ לתמונה יציבה.',
+        'Sync TTL → Ext Trig',
+        'bg-emerald-100 text-emerald-900'
+      );
+    }
+
+    function runDcOffsetSafetyScenario() {
+      state.powerOn = true;
+      state.activeChannel = 'CH1';
+      state.activeParam = 'OFFSET';
+      state.menuMode = 'OFFSET';
+      state.ch1.waveform = 'Sine';
+      state.ch1.freqHz = 1000;
+      state.ch1.amplVpp = 2.0;
+      state.ch1.offsetVdc = 1.5;
+      state.ch1.load = 'High-Z';
+      state.ch1.outputOn = true;
+      renderAll();
+      setStatusFeedback(
+        'תרחיש DC Offset ובטיחות הופעל: ערוץ <strong>CH1</strong> מוציא גל סינוס <strong class="mono-num">2.000 Vpp</strong> עם היסט <strong class="mono-num">+1.500 Vdc</strong> (קו האמצע בגרף עלה). ודא עמידה בגבול <strong class="mono-num">±42 Vpk</strong> והארקה תקינה.',
+        'DC Offset +1.5 Vdc',
+        'bg-rose-100 text-rose-900'
+      );
+    }
+
+    function buildCh1WaveformPath() {
+      const { waveform, amplVpp, offsetVdc, phaseDeg } = state.ch1;
+      const startX = 28;
+      const endX = 208;
+      const width = endX - startX;
+      const centerY = 45;
+
+      const ampScale = Math.min(22, Math.max(4, (amplVpp / 5) * 20));
+      const offsetShiftPx = Math.max(-18, Math.min(18, -offsetVdc * 4.5));
+      const baseLineY = centerY + offsetShiftPx;
+
+      const offsetLine = document.getElementById('ch1-offset-line');
+      offsetLine.setAttribute('y1', baseLineY.toFixed(1));
+      offsetLine.setAttribute('y2', baseLineY.toFixed(1));
+
+      const phaseRad = (phaseDeg * Math.PI) / 180;
+      const cycles = 2;
+      const points = [];
+      const steps = 140;
+
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = startX + t * width;
+        const theta = 2 * Math.PI * cycles * t + phaseRad;
+
+        let normY = 0;
+        if (waveform === 'Sine') {
+          normY = Math.sin(theta);
+        } else if (waveform === 'Square') {
+          normY = Math.sin(theta) >= 0 ? 1 : -1;
+        } else if (waveform === 'Ramp') {
+          const mod = (((theta / (2 * Math.PI)) % 1) + 1) % 1;
+          normY = -1 + 2 * mod;
+        } else if (waveform === 'Pulse') {
+          const mod = (((theta / (2 * Math.PI)) % 1) + 1) % 1;
+          normY = mod < 0.35 ? 1 : -1;
+        } else if (waveform === 'Noise') {
+          normY = Math.sin(i * 12.9898 + phaseRad) * Math.cos(i * 4.1414);
+        } else if (waveform === 'ARB') {
+          const mod = (((theta / (2 * Math.PI)) % 1) + 1) % 1;
+          normY = Math.sin(theta) * Math.cos(mod * Math.PI * 2);
+        }
+
+        const y = Math.max(12, Math.min(76, baseLineY - normY * ampScale));
+        points.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      }
+
+      return points.join(' ');
+    }
+
+    function buildPulseWaveformPath() {
+      const { amplVpp, widthUs, leadNs, trailNs, freqHz, offsetVdc } = state.pulse;
+      const startX = 28;
+      const endX = 208;
+      const width = endX - startX;
+      const periodUs = 1e6 / Math.max(freqHz, 1);
+      const dutyRatio = Math.min(0.75, Math.max(0.1, widthUs / Math.max(periodUs, 1)));
+      const leadRatio = Math.min(0.12, Math.max(0.02, leadNs / 500));
+      const trailRatio = Math.min(0.12, Math.max(0.02, trailNs / 500));
+
+      const ampPx = Math.min(24, Math.max(6, (amplVpp / 5) * 20));
+      const offsetShiftPx = Math.max(-14, Math.min(14, -offsetVdc * 4));
+      const lowY = Math.min(72, 62 + offsetShiftPx);
+      const highY = Math.max(15, lowY - ampPx);
+
+      const p1Start = startX + width * 0.06;
+      const p1HighStart = p1Start + width * leadRatio;
+      const p1HighEnd = p1HighStart + width * dutyRatio;
+      const p1LowEnd = Math.min(endX - 4, p1HighEnd + width * trailRatio);
+
+      return [
+        `M ${startX} ${lowY.toFixed(1)}`,
+        `L ${p1Start.toFixed(1)} ${lowY.toFixed(1)}`,
+        `L ${p1HighStart.toFixed(1)} ${highY.toFixed(1)}`,
+        `L ${p1HighEnd.toFixed(1)} ${highY.toFixed(1)}`,
+        `L ${p1LowEnd.toFixed(1)} ${lowY.toFixed(1)}`,
+        `L ${endX} ${lowY.toFixed(1)}`
+      ].join(' ');
+    }
+
+    function updateSoftkeyMenuUI() {
+      const titleEl = document.getElementById('softkey-menu-title');
+      const hintEl = document.getElementById('softkey-menu-hint');
+      const labels = [
+        document.getElementById('f1-label'),
+        document.getElementById('f2-label'),
+        document.getElementById('f3-label'),
+        document.getElementById('f4-label'),
+        document.getElementById('f5-label'),
+        document.getElementById('f6-label')
+      ];
+      const pills = [
+        document.getElementById('f1-pill'),
+        document.getElementById('f2-pill'),
+        document.getElementById('f3-pill'),
+        document.getElementById('f4-pill'),
+        document.getElementById('f5-pill'),
+        document.getElementById('f6-pill')
+      ];
+
+      pills.forEach(p => p.classList.remove('softkey-pill-active'));
+      const chObj = getActiveChannelObj();
+
+      if (state.menuMode === 'WAVEFORM' || state.menuMode === 'ARB') {
+        if (state.activeChannel === 'CH1') {
+          titleEl.textContent = state.menuMode === 'ARB' ? 'גלים שרירותיים / צורות גל (CH1)' : 'בחירת צורת גל (CH1)';
+          hintEl.textContent = 'לחץ F1–F6 לשינוי צורת הגל בערוץ CH1';
+          const items = ['Sine', 'Square', 'Ramp', 'Pulse', 'Noise', 'ARB'];
+          items.forEach((txt, idx) => {
+            labels[idx].textContent = txt;
+            if (chObj.waveform === txt) pills[idx].classList.add('softkey-pill-active');
+          });
+        } else {
+          titleEl.textContent = 'פרמטרי פולס מהירים (PULSE)';
+          hintEl.textContent = 'בחר פרמטר (WIDTH / Lead / Trail) לכוונון בחוגה או במקלדת';
+          const items = ['WIDTH', 'Lead Edge', 'Trail Edge', 'FREQ', 'AMPL', 'OFFSET'];
+          const paramKeys = ['WIDTH', 'LEAD', 'TRAIL', 'FREQ', 'AMPL', 'OFFSET'];
+          items.forEach((txt, idx) => {
+            labels[idx].textContent = txt;
+            if (state.activeParam === paramKeys[idx]) pills[idx].classList.add('softkey-pill-active');
+          });
+        }
+      } else if (state.menuMode === 'FREQ') {
+        titleEl.textContent = `תדר / קצב (${state.activeChannel})`;
+        hintEl.textContent = 'הזן מספר ואשר יחידה (Hz / kHz / MHz) או שנה רזולוציה';
+        labels[0].textContent = 'Hz';
+        labels[1].textContent = 'kHz';
+        labels[2].textContent = 'MHz';
+        labels[3].textContent = 'Step −';
+        labels[4].textContent = 'Step +';
+        labels[5].textContent = 'גל (Wave)';
+        if (chObj.freqHz < 1000) pills[0].classList.add('softkey-pill-active');
+        else if (chObj.freqHz < 1e6) pills[1].classList.add('softkey-pill-active');
+        else pills[2].classList.add('softkey-pill-active');
+      } else if (state.menuMode === 'AMPL') {
+        titleEl.textContent = `משרעת ועומס (${state.activeChannel})`;
+        hintEl.textContent = 'בחר Vpp / Vrms או התאם עומס High-Z / 50Ω';
+        labels[0].textContent = 'Vpp';
+        labels[1].textContent = 'Vrms';
+        labels[2].textContent = 'High-Z';
+        labels[3].textContent = '50Ω';
+        labels[4].textContent = '0.00 V';
+        labels[5].textContent = 'גל (Wave)';
+        if (state.amplUnit === 'Vpp') pills[0].classList.add('softkey-pill-active');
+        else pills[1].classList.add('softkey-pill-active');
+        if (chObj.load === 'High-Z') pills[2].classList.add('softkey-pill-active');
+        else pills[3].classList.add('softkey-pill-active');
+      } else if (state.menuMode === 'OFFSET') {
+        titleEl.textContent = `היסט מתח ישר — DC Offset (${state.activeChannel})`;
+        hintEl.textContent = 'אפס ל-0.000 Vdc, הוסף/הפחת 1V או כוון בחוגה';
+        labels[0].textContent = '0.000 Vdc';
+        labels[1].textContent = '+1.0 Vdc';
+        labels[2].textContent = '−1.0 Vdc';
+        labels[3].textContent = 'Step −';
+        labels[4].textContent = 'Step +';
+        labels[5].textContent = 'גל (Wave)';
+        if (Math.abs(chObj.offsetVdc) < 0.0005) pills[0].classList.add('softkey-pill-active');
+      } else if (state.menuMode === 'UTIL') {
+        titleEl.textContent = 'תפריט מערכת וכלי מעבדה (UTIL)';
+        hintEl.textContent = 'החלפת Load, מופע Phase, מקור Sync TTL או איפוס Preset';
+        labels[0].textContent = `Load:${chObj.load}`;
+        labels[1].textContent = 'Phase';
+        labels[2].textContent = `Sync:${state.syncSource}`;
+        labels[3].textContent = 'Pulse Edge';
+        labels[4].textContent = 'Preset';
+        labels[5].textContent = 'גל (Wave)';
+      }
+    }
+
+    function renderAll() {
+      document.getElementById('lcd-off-overlay').classList.toggle('hidden', state.powerOn);
+      document.getElementById('power-status-text').textContent = state.powerOn ? 'המכשיר דולק (POWER)' : 'המכשיר כבוי (POWER)';
+      document.getElementById('power-status-dot').className = state.powerOn
+        ? 'w-2.5 h-2.5 rounded-full bg-emerald-200 animate-pulse'
+        : 'w-2.5 h-2.5 rounded-full bg-rose-400';
+      document.getElementById('hw-power-led').className = state.powerOn
+        ? 'w-2 h-2 rounded-full bg-emerald-500'
+        : 'w-2 h-2 rounded-full bg-slate-400';
+
+      const ch1Card = document.getElementById('ch-ch1-card');
+      const pulseCard = document.getElementById('ch-pulse-card');
+      if (state.activeChannel === 'CH1') {
+        ch1Card.className = 'cursor-pointer rounded-lg p-2 transition-all border-2 border-amber-400 bg-amber-400/10';
+        pulseCard.className = 'cursor-pointer rounded-lg p-2 transition-all border border-fuchsia-500/35 bg-fuchsia-950/20 opacity-90';
+      } else {
+        pulseCard.className = 'cursor-pointer rounded-lg p-2 transition-all border-2 border-fuchsia-400 bg-fuchsia-500/15';
+        ch1Card.className = 'cursor-pointer rounded-lg p-2 transition-all border border-amber-400/35 bg-amber-950/15 opacity-90';
+      }
+
+      document.getElementById('active-channel-badge').textContent = state.activeChannel;
+      document.getElementById('active-param-badge').textContent = state.activeParam;
+      document.getElementById('quick-ch-label').textContent = state.activeChannel;
+
+      document.querySelectorAll('[id^="param-row-"]').forEach(el => {
+        el.classList.remove('bg-sky-500/25', 'ring-1', 'ring-sky-400');
+      });
+      const activeRow = document.getElementById(`param-row-${state.activeChannel}-${state.activeParam}`);
+      if (activeRow) {
+        activeRow.classList.add('bg-sky-500/25', 'ring-1', 'ring-sky-400');
+      }
+
+      // CH1 LCD values
+      document.getElementById('lcd-ch1-wave').textContent = state.ch1.waveform;
+      document.getElementById('lcd-ch1-freq').textContent = formatFrequency(state.ch1.freqHz);
+      document.getElementById('lcd-ch1-ampl').textContent = formatAmplitude(state.ch1.amplVpp, state.ch1.waveform);
+      document.getElementById('lcd-ch1-offset').textContent = `${state.ch1.offsetVdc.toFixed(3)} Vdc`;
+      document.getElementById('lcd-ch1-phase').textContent = `${state.ch1.phaseDeg.toFixed(1)}°`;
+      document.getElementById('lcd-ch1-load').textContent = state.ch1.load;
+      document.getElementById('ch1-period-label').textContent = formatPeriod(state.ch1.freqHz);
+
+      const ch1Pill = document.getElementById('ch1-out-pill');
+      ch1Pill.textContent = state.ch1.outputOn ? 'OUT ON' : 'OUT OFF';
+      ch1Pill.className = state.ch1.outputOn
+        ? 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-slate-950'
+        : 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
+
+      // PULSE LCD values
+      document.getElementById('lcd-pulse-freq').textContent = formatFrequency(state.pulse.freqHz);
+      document.getElementById('lcd-pulse-ampl').textContent = formatAmplitude(state.pulse.amplVpp, 'Pulse');
+      document.getElementById('lcd-pulse-width').textContent = `${state.pulse.widthUs.toFixed(2)} µs`;
+      document.getElementById('lcd-pulse-lead').textContent = `${state.pulse.leadNs.toFixed(1)} ns`;
+      document.getElementById('lcd-pulse-trail').textContent = `${state.pulse.trailNs.toFixed(1)} ns`;
+      document.getElementById('lcd-pulse-offset').textContent = `${state.pulse.offsetVdc.toFixed(3)} Vdc`;
+      document.getElementById('lcd-pulse-load-phase').textContent = `${state.pulse.load} · ${state.pulse.phaseDeg.toFixed(1)}°`;
+      document.getElementById('pulse-period-label').textContent = formatPeriod(state.pulse.freqHz);
+
+      const pulsePill = document.getElementById('pulse-out-pill');
+      pulsePill.textContent = state.pulse.outputOn ? 'OUT ON' : 'OUT OFF';
+      pulsePill.className = state.pulse.outputOn
+        ? 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-fuchsia-500 text-white'
+        : 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
+
+      // Hardware Output LEDs
+      document.getElementById('led-out-ch1').className = `led-indicator w-2.5 h-2.5 rounded-full ${state.ch1.outputOn ? 'led-on-yellow' : 'led-off'}`;
+      document.getElementById('txt-out-ch1').textContent = state.ch1.outputOn ? 'ON' : 'OFF';
+
+      document.getElementById('led-out-pulse').className = `led-indicator w-2.5 h-2.5 rounded-full ${state.pulse.outputOn ? 'led-on-pink' : 'led-off'}`;
+      document.getElementById('txt-out-pulse').textContent = state.pulse.outputOn ? 'ON' : 'OFF';
+
+      document.getElementById('sync-status-pill').textContent = `TTL·${state.syncSource}`;
+
+      // Quick Panel Sync
+      const activeObj = getActiveChannelObj();
+      document.getElementById('quick-freq-val').textContent = formatFrequency(activeObj.freqHz);
+      document.getElementById('quick-ampl-val').textContent = formatAmplitude(activeObj.amplVpp, activeObj.waveform);
+      document.getElementById('btn-quick-load').textContent = activeObj.load;
+
+      document.getElementById('keypad-buffer-display').textContent = state.keypadBuffer || '—';
+
+      updateSoftkeyMenuUI();
+
+      document.getElementById('ch1-wave-path').setAttribute('d', buildCh1WaveformPath());
+      document.getElementById('pulse-wave-path').setAttribute('d', buildPulseWaveformPath());
+    }
+
+    function openPublishModal() {
+      document.getElementById('publish-modal').classList.remove('hidden');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.add('hidden');
+    }
+
+    document.getElementById('btn-power-toggle').addEventListener('click', togglePower);
+    document.getElementById('btn-open-publish').addEventListener('click', openPublishModal);
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
